@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build / output
+dist/
+.angular/
+*.tsbuildinfo
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+*.log
+npm-debug.log*
+
+# Frontend
+frontend/dist/

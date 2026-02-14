@@ -1,0 +1,70 @@
+<div class="chat-page">
+  <header class="chat-header">
+    <div class="header-inner">
+      <h1>Resident Live Chat</h1>
+      @if (showUsernameForm()) {
+        <div class="join-form">
+          <input
+            type="text"
+            [(ngModel)]="username"
+            placeholder="Numele tău (ex: Andrei, Maria)"
+            maxlength="50"
+            (keydown.enter)="joinChat()"
+          />
+          <button type="button" (click)="joinChat()" [disabled]="!username.trim()">
+            Intră
+          </button>
+        </div>
+      } @else {
+        <div class="user-bar">
+          <span class="user-name">{{ username }}</span>
+          <span class="status-dot" [class.connected]="connected()"></span>
+          <span class="status-text">{{ connected() ? 'online' : 'offline' }}</span>
+        </div>
+      }
+    </div>
+  </header>
+
+  @if (!showUsernameForm()) {
+    <div class="chat-container">
+      <div class="messages-area" #messagesArea>
+        @for (n of notifications(); track $index) {
+          <div class="notification" [class.joined]="n.type === 'user_joined'" [class.left]="n.type === 'user_left'">
+            @if (n.type === 'user_joined') {
+              {{ n.username }} s-a alăturat
+            } @else {
+              {{ n.username }} a părăsit conversația
+            }
+          </div>
+        }
+        @for (msg of messages(); track $index) {
+          <div class="bubble-wrap" [class.own]="msg.isOwn">
+            <div class="bubble">
+              @if (!msg.isOwn) {
+                <span class="bubble-sender">{{ msg.username }}</span>
+              }
+              <div class="bubble-text">{{ msg.message }}</div>
+              <span class="bubble-time">{{ formatTime(msg.timestamp) }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <form class="send-form" (ngSubmit)="sendMessage()">
+        <input
+          type="text"
+          [(ngModel)]="messageInput"
+          name="messageInput"
+          placeholder="Scrie un mesaj"
+          maxlength="500"
+          required
+        />
+        <button type="submit" class="send-btn" [disabled]="!messageInput.trim()" title="Trimite">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  }
+</div>
